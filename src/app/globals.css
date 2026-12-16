@@ -1,1 +1,88 @@
 @import "tailwindcss";
+
+/*
+ * Design tokens. This file is the single source of truth.
+ * Tailwind's default palette, type scale, radii and shadows are switched off,
+ * so only the values below exist as utilities.
+ */
+
+@theme static {
+  --color-*: initial;
+  --text-*: initial;
+  --font-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  /* Color, named by role. */
+  --color-canvas: #f6f2ea; /* page background */
+  --color-surface: #fbf8f2; /* cards, raised blocks */
+  --color-ink: #1d1c1a; /* headings and body text */
+  --color-muted: #625d55; /* secondary text */
+  --color-line: #d9d1c3; /* decorative dividers only */
+  --color-line-strong: #857c6d; /* borders of controls */
+  --color-accent: #9e3b26; /* links, primary button, focus */
+  --color-accent-hover: #7f2e1d;
+  --color-on-accent: #fbf8f2; /* text on accent */
+
+  /* Type scale. */
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.3125rem;
+  --text-lg--line-height: 1.5;
+  --text-xl: 1.625rem;
+  --text-xl--line-height: 1.3;
+  --text-2xl: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
+  --text-2xl--line-height: 1.2;
+  --text-display: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+  --text-display--line-height: 1.1;
+
+  /* Layout. Smaller steps use Tailwind's 4px spacing scale. */
+  --spacing-gutter: clamp(1.25rem, 5vw, 3rem);
+  --spacing-section: clamp(3rem, 8vw, 6rem);
+  --container-text: 40rem;
+  --container-page: 72rem;
+
+  /* Shape and motion. */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --default-transition-duration: 150ms;
+}
+
+/* Font files are loaded in layout.tsx. */
+@theme static inline {
+  --font-serif: var(--font-source-serif), Georgia, serif;
+  --font-sans: var(--font-source-sans), system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
