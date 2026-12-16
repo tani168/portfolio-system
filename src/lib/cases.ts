@@ -1,4 +1,18 @@
-// The three case studies featured on the home page, in order.
+// Graphic design work, shown only on the Work page.
+export const graphicCases = [
+  {
+    title: "Lager Tank",
+    summary: "A brand book for Lager Tank.",
+    href: "/work/lager-tank",
+  },
+  {
+    title: "Posters",
+    summary: "A selection of poster designs.",
+    href: "/work/posters",
+  },
+];
+
+// The UX/UI case studies, in order. They are also featured on the home page.
 export const featuredCases = [
   {
     title: "Ekslibris",
