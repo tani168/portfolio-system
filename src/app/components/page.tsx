@@ -4,33 +4,13 @@ import { CaseCard } from "@/components/CaseCard";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { TextLink } from "@/components/TextLink";
+import { featuredCases } from "@/lib/cases";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Components — Tetiana Tukash",
   robots: { index: false },
 };
-
-const cases = [
-  {
-    title: "Ekslibris",
-    summary:
-      "A book club app for Ukrainian-speaking readers, from interviews to a design system and accessibility audit.",
-    href: "/work/ekslibris",
-  },
-  {
-    title: "CampusBookSwap",
-    summary:
-      "A textbook exchange web service for international students in Prague.",
-    href: "/work/campusbookswap",
-  },
-  {
-    title: "Look at Me",
-    summary:
-      "A hair salon website redesign with clearer services, prices and booking.",
-    href: "/work/look-at-me",
-  },
-];
 
 export default function ComponentsPage() {
   return (
@@ -55,7 +35,7 @@ export default function ComponentsPage() {
 
         <h2 className="mt-section text-2xl">Case card</h2>
         <ul className="mt-6 grid gap-6 md:grid-cols-3">
-          {cases.map((item) => (
+          {featuredCases.map((item) => (
             <li key={item.href}>
               <CaseCard {...item} />
             </li>

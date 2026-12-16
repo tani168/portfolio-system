@@ -18,11 +18,11 @@ export function CaseCard({ title, summary, href, cover }: CaseCardProps) {
         <Image
           src={cover}
           alt=""
-          className="aspect-[4/3] w-full object-cover"
+          className="aspect-video w-full object-cover"
           sizes="(min-width: 768px) 33vw, 100vw"
         />
       ) : (
-        <div aria-hidden className="aspect-[4/3] bg-line" />
+        <div aria-hidden className="aspect-video bg-line" />
       )}
       <div className="p-5">
         <h3 className="text-xl">
