@@ -29,20 +29,20 @@ export const featuredCases = [
   },
   {
     number: "№ 02",
-    type: "Web service",
-    title: "CampusBookSwap",
-    summary:
-      "A textbook exchange for international students in Prague: research, user flow and responsive UI.",
-    href: "/work/campusbookswap",
-    cover: campusBookSwapCover,
-  },
-  {
-    number: "№ 03",
     type: "Website redesign",
     title: "Look at Me",
     summary:
       "A hair salon website redesign with clearer services, prices and online booking.",
     href: "/work/look-at-me",
     cover: lookAtMeCover,
+  },
+  {
+    number: "№ 03",
+    type: "Web service",
+    title: "CampusBookSwap",
+    summary:
+      "A textbook exchange for international students in Prague: research, user flow and responsive UI.",
+    href: "/work/campusbookswap",
+    cover: campusBookSwapCover,
   },
 ];
