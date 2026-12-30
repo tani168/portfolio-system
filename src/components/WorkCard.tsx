@@ -42,7 +42,7 @@ export function WorkCard({
       )}
       <div className="flex flex-col gap-2 px-6 pt-3 pb-6">
         {(number || type) && (
-          <p className="flex gap-3 text-label uppercase">
+          <p className="flex gap-3 text-label">
             {number && <span className="text-accent">{number}</span>}
             {type && <span className="text-ink-muted">{type}</span>}
           </p>
