@@ -28,7 +28,7 @@ export function WorkCard({
   // The title is the only link; its ::after stretches it over the whole card,
   // so screen readers hear a short link name.
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-accent motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:scale-102">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-accent motion-safe:transition-transform motion-safe:hover:scale-102">
       {cover ? (
         // Decorative: the title and summary already say what the project is.
         <Image
