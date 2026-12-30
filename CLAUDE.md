@@ -18,7 +18,18 @@
 
 Затверджений набір (29.12.2026). Джерело макета: [Figma, перший екран](https://www.figma.com/design/mRPGZYiQnZOercm87leXnR/Portfolio-%E2%80%94-first-screen-concept--Tukash-?node-id=32-54). Де макет і ця таблиця різняться, діє таблиця.
 
-Код ще не переведено на ці токени: у `src/app/globals.css` і `src/app/layout.tsx` поки старі кольори й шрифти.
+Значення в коді: блок `@theme` у `src/app/globals.css`, шрифти в `src/app/fonts.ts`.
+
+Назви токенів і класи:
+
+- Кольори: `--color-canvas`, `--color-surface`, `--color-line`, `--color-accent`, `--color-accent-inverse`, `--color-ink`, `--color-ink-muted`, `--color-danger` (`bg-*`, `text-*`, `border-*`).
+- Текст: `text-display`, `text-heading`, `text-title`, `text-lead`, `text-body`, `text-caption`, `text-button`, `text-label`.
+- Шрифти: `font-serif`, `font-sans`.
+- Радіуси: `rounded-control`, `rounded-card`.
+- Пропорції: `aspect-cover`, `aspect-cover-lg`, `aspect-sketch`.
+- Лише для сторінок, не для компонентів: `--container-page`, `--spacing-gutter`, `--spacing-section`, `--spacing-block` (`max-w-page`, `px-gutter`, `py-section`, `gap-block`). `max-w-page` на блоці з `px-gutter` потребує `box-content`.
+- `--container-text` (`max-w-text`, 640px): ширина абзацу.
+- Відступи окремих токенів не мають: кроки 8, 12, 16, 24, 32 px це числа 2, 3, 4, 6, 8 (`p-4`).
 
 ### Кольори (8)
 

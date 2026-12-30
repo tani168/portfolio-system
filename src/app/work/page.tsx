@@ -18,12 +18,12 @@ export default function WorkPage() {
   return (
     <>
       <Header />
-      <main className="mx-auto max-w-page px-gutter pt-10 pb-section">
+      <main className="mx-auto box-content max-w-page px-gutter pt-10 pb-section">
         <h1 className="text-display">Work</h1>
 
         {groups.map(({ id, title, items }) => (
           <section key={id} aria-labelledby={id} className="mt-section">
-            <h2 id={id} className="text-2xl">
+            <h2 id={id} className="text-heading">
               {title}
             </h2>
             <ul className="mt-6 grid gap-6 md:grid-cols-3">

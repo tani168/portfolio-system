@@ -7,7 +7,7 @@ export function TextLink({
 }: ComponentProps<typeof Link>) {
   return (
     <Link
-      className={`text-accent underline underline-offset-4 transition-colors hover:text-accent-hover ${className}`}
+      className={`text-accent underline underline-offset-4 transition-colors hover:text-ink ${className}`}
       {...props}
     />
   );

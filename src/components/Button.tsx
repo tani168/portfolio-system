@@ -2,8 +2,8 @@ import Link from "next/link";
 import type { ComponentProps } from "react";
 
 const variants = {
-  primary: "bg-accent text-on-accent border-accent hover:bg-accent-hover",
-  secondary: "border-line-strong text-ink hover:bg-surface",
+  primary: "bg-accent text-surface border-accent hover:bg-ink hover:border-ink",
+  secondary: "border-ink-muted text-ink hover:bg-surface",
 };
 
 type ButtonProps = ComponentProps<typeof Link> & {
@@ -18,7 +18,7 @@ export function Button({
 }: ButtonProps) {
   return (
     <Link
-      className={`inline-flex min-h-11 items-center justify-center rounded-md border px-6 py-2 font-semibold transition-colors ${variants[variant]} ${className}`}
+      className={`inline-flex min-h-11 items-center justify-center rounded-control border px-6 py-2 text-button transition-colors ${variants[variant]} ${className}`}
       {...props}
     />
   );
