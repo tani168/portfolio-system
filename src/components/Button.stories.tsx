@@ -47,7 +47,13 @@ const meta = {
   title: 'Components/Button',
   component: Button,
   tags: ['autodocs'],
-  parameters: { docs: { description: { component: description } } },
+  parameters: {
+    // Without this the table also lists every prop inherited from Link.
+    controls: {
+      include: ['variant', 'size', 'onDark', 'disabled', 'disabledHint', 'children', 'href'],
+    },
+    docs: { description: { component: description } },
+  },
   argTypes: {
     variant: {
       control: 'select',
@@ -69,6 +75,10 @@ const meta = {
     },
     disabledHint: { control: 'text' },
     children: { control: 'text' },
+    href: {
+      control: 'text',
+      description: 'Адреса переходу. З нею кнопка стає посиланням.',
+    },
   },
   args: {
     children: 'See my work',
