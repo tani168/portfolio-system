@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CaseCard } from "@/components/CaseCard";
+import { WorkCard } from "@/components/WorkCard";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { featuredCases, graphicCases } from "@/lib/cases";
@@ -29,7 +29,7 @@ export default function WorkPage() {
             <ul className="mt-6 grid gap-6 md:grid-cols-3">
               {items.map((item) => (
                 <li key={item.href}>
-                  <CaseCard {...item} />
+                  <WorkCard {...item} />
                 </li>
               ))}
             </ul>

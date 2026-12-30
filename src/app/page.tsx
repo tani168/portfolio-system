@@ -1,5 +1,5 @@
 import { Button } from "@/components/Button";
-import { CaseCard } from "@/components/CaseCard";
+import { WorkCard } from "@/components/WorkCard";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { TextLink } from "@/components/TextLink";
@@ -33,7 +33,7 @@ export default function Home() {
           <ul className="grid gap-6 md:grid-cols-3">
             {featuredCases.map((item) => (
               <li key={item.href}>
-                <CaseCard {...item} />
+                <WorkCard {...item} />
               </li>
             ))}
           </ul>
