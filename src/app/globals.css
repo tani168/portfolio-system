@@ -62,8 +62,8 @@
   --text-label--font-weight: 500;
 
   /* ---------- Радіуси ---------- */
-  --radius-control: 999px; /* кнопки й поля: rounded-control */
-  --radius-card: 10px; /* картки й картинки: rounded-card */
+  --radius-control: 999px; /* кнопки: rounded-control */
+  --radius-card: 10px; /* картки, картинки й поля форми: rounded-card */
 
   /* ---------- Пропорції ---------- */
   --aspect-cover: 3 / 2; /* обкладинка картки роботи: aspect-cover */
