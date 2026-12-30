@@ -1,90 +1,94 @@
 @import "tailwindcss";
 
 /*
- * Design tokens. This file is the single source of truth.
- * Tailwind's default palette, type scale, radii and shadows are switched off,
- * so only the values below exist as utilities.
- */
+  Дизайн-токени сайту. Єдине джерело значень для коду.
+  Значення взяті з макета першого екрана у Figma й узгоджені; таблиця в CLAUDE.md.
+  Назви за роллю, не за кольором. Тема одна, світла.
+  Відступи окремо не оголошуємо: у компонентах беремо лише кроки
+  8, 12, 16, 24, 32 px (у класах 2, 3, 4, 6, 8: p-4, gap-6).
+*/
 
 @theme static {
-  --color-*: initial;
-  --text-*: initial;
-  --font-*: initial;
-  --radius-*: initial;
-  --shadow-*: initial;
+  --color-*: initial; /* стандартну палітру Tailwind скидаємо */
+  --text-*: initial; /* стандартні розміри тексту скидаємо */
+  --font-*: initial; /* стандартні шрифти скидаємо; свої в @theme inline нижче */
+  --radius-*: initial; /* стандартні радіуси скидаємо */
+  --shadow-*: initial; /* тіней у макеті немає */
 
-  /* Color, named by role. */
-  --color-canvas: #f6f2ea; /* page background, text on ink */
-  --color-surface: #fbf8f2; /* alternate background */
-  --color-line: #d9d1c3; /* decorative dividers and card borders only */
-  --color-accent: #9e3b26;
-  --color-accent-inverse: #e59a84; /* links and focus on ink */
-  --color-ink: #1d1c1a; /* text, dark blocks */
-  --color-ink-muted: #625d55; /* secondary text, borders of controls */
-  --color-danger: #a8105c; /* error text and error field border */
+  /* ---------- Кольори ---------- */
+  --color-canvas: #f6f2ea; /* фон сторінки; текст на темному блоці */
+  --color-surface: #fbf8f2; /* поверхня: світліший фон секцій і карток; текст на акцентній кнопці */
+  --color-line: #d9d1c3; /* розділювачі й рамки карток (декор, не межа поля) */
+  --color-accent: #9e3b26; /* акцент: основна кнопка, посилання, надзаголовки, номери, фокус */
+  --color-accent-inverse: #e59a84; /* акцент на темному фоні: посилання й фокус */
+  --color-ink: #1d1c1a; /* основний текст; фон темного блоку Contact; риска над кроками */
+  --color-ink-muted: #625d55; /* приглушений текст; межі полів і другорядної кнопки; розділювач на темному */
+  --color-danger: #a8105c; /* помилка: текст і межа поля */
 
-  /* Text. Desktop values; mobile overrides are below. */
-  --text-display: 4.25rem;
+  /* ---------- Розміри тексту ---------- */
+  /* Кожен розмір несе висоту рядка, трекінг і жирність.
+     Тут значення для десктопа; мобільні перевизначені нижче. */
+  --text-display: 4.25rem; /* головний заголовок і заголовок Contact, 68px (мобільний 38px): text-display */
   --text-display--line-height: 1.05;
   --text-display--letter-spacing: -0.015em;
   --text-display--font-weight: 400;
-  --text-heading: 3rem;
+  --text-heading: 3rem; /* заголовки секцій і великий заголовок кейсу, 48px (30px): text-heading */
   --text-heading--line-height: 1.1;
   --text-heading--letter-spacing: -0.01em;
   --text-heading--font-weight: 400;
-  --text-title: 1.75rem;
+  --text-title: 1.75rem; /* логотип, назви робіт, карток і кроків, цифри фактів, 28px (22px): text-title */
   --text-title--line-height: 1.2;
   --text-title--letter-spacing: 0em;
   --text-title--font-weight: 500;
-  --text-lead: 1.25rem;
+  --text-lead: 1.25rem; /* лід під головним заголовком, 20px (17px): text-lead */
   --text-lead--line-height: 1.45;
   --text-lead--letter-spacing: 0em;
   --text-lead--font-weight: 400;
-  --text-body: 1rem;
+  --text-body: 1rem; /* основний текст, меню, описи, 16px (15px): text-body */
   --text-body--line-height: 1.5;
   --text-body--letter-spacing: 0em;
   --text-body--font-weight: 400;
-  --text-caption: 0.8125rem;
+  --text-caption: 0.8125rem; /* підписи фактів і картинок, доступність, футер, 13px (12px): text-caption */
   --text-caption--line-height: 1.4;
   --text-caption--letter-spacing: 0em;
   --text-caption--font-weight: 400;
-  --text-button: 1rem;
+  --text-button: 1rem; /* текст кнопок, 16px: text-button */
   --text-button--line-height: 1.2;
   --text-button--letter-spacing: 0em;
   --text-button--font-weight: 500;
-  --text-label: 0.8125rem;
+  --text-label: 0.8125rem; /* надзаголовки, номери й типи робіт, дати, 13px: text-label */
   --text-label--line-height: 1.25;
   --text-label--letter-spacing: 0.06em;
   --text-label--font-weight: 500;
 
-  /* Shape. */
-  --radius-control: 999px; /* buttons and fields */
-  --radius-card: 10px; /* cards and images */
+  /* ---------- Радіуси ---------- */
+  --radius-control: 999px; /* кнопки й поля: rounded-control */
+  --radius-card: 10px; /* картки й картинки: rounded-card */
 
-  /* Image ratios. */
-  --aspect-cover: 3 / 2;
-  --aspect-cover-lg: 4 / 3;
-  --aspect-sketch: 3 / 4;
+  /* ---------- Пропорції ---------- */
+  --aspect-cover: 3 / 2; /* обкладинка картки роботи: aspect-cover */
+  --aspect-cover-lg: 4 / 3; /* велика обкладинка головного кейсу: aspect-cover-lg */
+  --aspect-sketch: 3 / 4; /* вертикальний скетч у блоці About: aspect-sketch */
 
-  /* Page layout only, not for components. */
-  --container-page: 80rem; /* content width, without the gutters */
-  --spacing-gutter: 5rem;
-  --spacing-section: 6rem;
-  --spacing-block: 4rem;
+  /* ---------- Розкладка сторінки ---------- */
+  /* Лише для сторінок, не для компонентів: у компонентах відступи 8–32px. */
+  --container-page: 80rem; /* ширина контенту без бокових полів, 1280px: max-w-page */
+  --spacing-gutter: 5rem; /* бокові поля, 80px (мобільний 24px): px-gutter */
+  --spacing-section: 6rem; /* вертикальні поля великих секцій, 96px (56px): py-section */
+  --spacing-block: 4rem; /* проміжки між блоками сторінки, 64px (32px): gap-block */
 
-  /* Measure for running text. */
-  --container-text: 40rem;
+  --container-text: 40rem; /* найбільша ширина абзацу, 640px: max-w-text */
 
-  --default-transition-duration: 150ms;
+  --default-transition-duration: 150ms; /* тривалість переходів, зокрема наведення */
 }
 
-/* Font files are loaded in fonts.ts. */
+/* Файли шрифтів підключає next/font у src/app/fonts.ts. */
 @theme static inline {
-  --font-serif: var(--font-literata), Georgia, serif;
-  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-serif: var(--font-literata), Georgia, serif; /* заголовки, назви, логотип: font-serif */
+  --font-sans: var(--font-inter), system-ui, sans-serif; /* решта тексту: font-sans */
 }
 
-/* Below 768px the same variables take their mobile values. */
+/* Нижче 768px ті самі змінні мають мобільні значення (призначення вище). */
 @media (width < 48rem) {
   :root {
     --text-display: 2.375rem;
