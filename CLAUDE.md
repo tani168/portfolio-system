@@ -1,12 +1,14 @@
 @AGENTS.md
 
-# Портфоліо: опорні правила для Claude
+# Портфоліо: дизайн-система
 
-## Стек
+## Проєкт і стек
 
-- Next.js (App Router)
-- TypeScript
-- Tailwind
+- Сайт-портфоліо UX/UI-дизайнерки (Tetiana Tukash): головна `/` і `/work`.
+- Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Storybook 11.
+- Токени: блок `@theme` у `src/app/globals.css`. Шрифти: `src/app/fonts.ts`.
+- Дані: `src/lib/site.ts` (ім'я, меню, CV, профілі), `src/lib/cases.ts` (роботи).
+- Команди: `npm run dev`, `npm run build`, `npm run lint`, `npm run storybook`.
 
 ## Робота з Git
 
@@ -14,148 +16,95 @@
 - Нових гілок не створюй, поки я прямо не попрошу.
 - Пуш у `main` публікує сайт, тому перед пушем питай мене.
 
-## Токени
+## Кольори
 
-Затверджений набір (29.12.2026). Джерело макета: [Figma, перший екран](https://www.figma.com/design/mRPGZYiQnZOercm87leXnR/Portfolio-%E2%80%94-first-screen-concept--Tukash-?node-id=32-54). Де макет і ця таблиця різняться, діє таблиця.
+Стандартну палітру Tailwind скинуто. Тема одна, світла. Класи: `bg-*`, `text-*`, `border-*`, `outline-*`.
 
-Значення в коді: блок `@theme` у `src/app/globals.css`, шрифти в `src/app/fonts.ts`.
+| Токен | Значення | Для чого | Приклад |
+|---|---|---|---|
+| `--color-canvas` | `#F6F2EA` | фон сторінки; текст на темному | `bg-canvas` |
+| `--color-surface` | `#FBF8F2` | фон карток і полів; наведення на другорядну кнопку | `bg-surface` |
+| `--color-line` | `#D9D1C3` | декоративні розділювачі й рамки карток; вимкнений фон | `border-line` |
+| `--color-accent` | `#9E3B26` | посилання, наведення, фокус, надзаголовки, номери | `bg-accent` |
+| `--color-accent-inverse` | `#E59A84` | акцент і фокус на темному фоні | `outline-accent-inverse` |
+| `--color-ink` | `#1D1C1A` | основний текст; основна кнопка; темний блок | `text-ink` |
+| `--color-ink-muted` | `#625D55` | приглушений текст; межі полів і другорядної кнопки | `text-ink-muted` |
+| `--color-danger` | `#A8105C` | помилка: текст і межа поля | `border-danger` |
 
-Назви токенів і класи:
+- Темний блок: фон `ink`, текст `canvas`, посилання й фокус `accent-inverse`, розділювач `ink-muted`.
+- `ink-muted` на `ink` не для тексту (контраст 2,61:1).
+- `line` не годиться для меж полів форми: там `ink-muted`.
 
-- Кольори: `--color-canvas`, `--color-surface`, `--color-line`, `--color-accent`, `--color-accent-inverse`, `--color-ink`, `--color-ink-muted`, `--color-danger` (`bg-*`, `text-*`, `border-*`).
-- Текст: `text-display`, `text-heading`, `text-title`, `text-lead`, `text-body`, `text-caption`, `text-button`, `text-label`.
-- Шрифти: `font-serif`, `font-sans`.
-- Радіуси: `rounded-control`, `rounded-card`.
-- Пропорції: `aspect-cover`, `aspect-cover-lg`, `aspect-sketch`.
-- Лише для сторінок, не для компонентів: `--container-page`, `--spacing-gutter`, `--spacing-section`, `--spacing-block` (`max-w-page`, `px-gutter`, `py-section`, `gap-block`). `max-w-page` на блоці з `px-gutter` потребує `box-content`.
-- `--container-text` (`max-w-text`, 640px): ширина абзацу.
-- Відступи окремих токенів не мають: кроки 8, 12, 16, 24, 32 px це числа 2, 3, 4, 6, 8 (`p-4`).
+## Типографіка
 
-### Кольори (8)
+- `font-serif` (Literata): заголовки, назви, логотип. `h1`–`h3` отримують його автоматично.
+- `font-sans` (Inter): решта тексту.
+- Клас `text-*` задає розмір, висоту рядка, трекінг і жирність. Мобільні значення діють нижче 768px.
 
-| Роль | Значення |
-|---|---|
-| `canvas` | `#F6F2EA` |
-| `surface` | `#FBF8F2` |
-| `line` | `#D9D1C3` |
-| `accent` | `#9E3B26` |
-| `accent-inverse` | `#E59A84` |
-| `ink` | `#1D1C1A` |
-| `ink-muted` | `#625D55` |
-| `danger` | `#A8105C` |
+| Клас | px, десктоп / мобільний | Жирність | Для чого |
+|---|---|---|---|
+| `text-display` | 68 / 38 | 400 | головний заголовок, заголовок Contact |
+| `text-heading` | 48 / 30 | 400 | заголовки секцій і кейсу |
+| `text-title` | 28 / 22 | 500 | назви робіт, карток і кроків, цифри фактів, логотип |
+| `text-lead` | 20 / 17 | 400 | лід під головним заголовком |
+| `text-body` | 16 / 15 | 400 | основний текст, меню, описи |
+| `text-caption` | 13 / 12 | 400 | підписи, доступність, футер |
+| `text-button` | 16 | 500 | текст кнопок |
+| `text-label` | 12 | 500 | надзаголовки, номери й типи робіт, дати |
 
-- Темний блок Contact: фон `ink`, текст (і футер) `canvas`, посилання `accent-inverse`, розділювач `ink-muted`, фокус `accent-inverse`.
-- `ink-muted` на `ink` не для тексту (2,61:1).
-- Риска над кроками: `ink`.
-- Межі полів форми: `ink-muted`, у стані помилки `danger`. `line` лише для декоративних розділювачів і рамок карток.
+## Відступи, радіуси й пропорції
 
-### Шрифти
+- Відступи в компонентах: 8, 12, 16, 24, 32 px, тобто `p-2`, `p-3`, `gap-4`, `px-6`, `py-8`.
+- Радіуси: `rounded-control` (999px, кнопки), `rounded-card` (10px, картки, картинки, поля).
+- Пропорції: `aspect-cover` (3/2), `aspect-cover-lg` (4/3), `aspect-sketch` (3/4, скетч в About).
+- Ширина абзацу: `max-w-text` (640px).
+- Тіней немає: `--shadow-*` скинуто. Переходи: 150ms (`transition-colors`).
 
-- `--font-serif`: Literata (заголовки, назви, логотип), підмножини `latin`, `latin-ext`, `cyrillic`.
-- `--font-sans`: Inter (решта тексту).
+Токени розкладки, лише для сторінок (`src/app`):
 
-### Текст (8)
-
-Мобільні значення діють нижче 768px і перевизначають ті самі змінні.
-
-| Токен | Шрифт | Розмір, десктоп / мобільний | `--line-height` | `--letter-spacing` | `--font-weight` |
-|---|---|---|---|---|---|
-| `--text-display` | serif | 68 / 38 | 1.05 / 1.08 | −0.015em / −0.01em | 400 |
-| `--text-heading` | serif | 48 / 30 | 1.1 / 1.12 | −0.01em / 0 | 400 |
-| `--text-title` | serif | 28 / 22 | 1.2 | 0 | 500 |
-| `--text-lead` | sans | 20 / 17 | 1.45 / 1.5 | 0 | 400 |
-| `--text-body` | sans | 16 / 15 | 1.5 | 0 | 400 |
-| `--text-caption` | sans | 13 / 12 | 1.4 | 0 | 400 |
-| `--text-button` | sans | 16 | 1.2 | 0 | 500 |
-| `--text-label` | sans | 12 | 1.25 | 0 | 500 |
-
-Відповідність макету:
-
-- `display`: також заголовок Contact.
-- `heading`: усі заголовки секцій і великий заголовок кейсу.
-- `title`: назви робіт, карток і кроків, цифри фактів, логотип (500, без винятків).
-- `body`: меню, описи, текст кейсу.
-- `caption`: підписи фактів і картинок, рядок про доступність, футер.
-- `label`: надзаголовки, номери й типи робіт, дати.
-
-### Радіуси й пропорції
-
-| Токен | Значення |
-|---|---|
-| `--radius-control` | 999px (кнопки) |
-| `--radius-card` | 10px (картки, картинки й поля форми) |
-| `--aspect-cover` | 3 / 2 |
-| `--aspect-cover-lg` | 4 / 3 |
-| `--aspect-sketch` | 3 / 4 |
-
-### Відступи
-
-У компонентах тільки 8, 12, 16, 24, 32.
-
-### Розкладка сторінки
-
-| Токен | Десктоп / мобільний | Призначення |
+| Клас | Десктоп / мобільний | Призначення |
 |---|---|---|
-| `--container-page` | 1280px | ширина контенту |
-| `--spacing-gutter` | 80 / 24 | бокові поля |
-| `--spacing-section` | 96 / 56 | вертикальні поля секцій, зокрема Contact |
-| `--spacing-block` | 64 / 32 | проміжки між блоками сторінки |
+| `max-w-page` | 1280px | ширина контенту; з `px-gutter` додавай `box-content` |
+| `px-gutter` | 80 / 24px | бокові поля |
+| `py-section` | 96 / 56px | вертикальні поля секцій |
+| `gap-block`, `pt-block` | 64 / 32px | проміжки між блоками |
 
 ## Компоненти
 
-Історії й документація: Storybook, `Components/…`.
+Лежать у `src/components`, історії поруч (`*.stories.tsx`), сторінка токенів: `src/foundations/Tokens.mdx`.
 
-### Button (`src/components/Button.tsx`)
-
-Кнопка для головних дій. З `href` це посилання, без нього кнопка дії. Для посилань у тексті є `TextLink`.
-
-| Параметр | Значення (перше за замовчуванням) | Призначення |
+| Компонент | Варіанти й параметри | Стани |
 |---|---|---|
-| `variant` | `primary`, `secondary` | основна: фон `ink`, текст `canvas`, при наведенні `accent`; другорядна: без заливки, межа `ink-muted`, при наведенні `ink` |
-| `size` | `md`, `lg` | звичайний, великий |
-| `onDark` | `false`, `true` | кнопка на темному фоні (`bg-ink`): світлі кольори, фокус `accent-inverse` |
-| `disabled` | `false`, `true` | через `aria-disabled`: не діє, але лишається у фокусі |
-| `disabledHint` | текст, необов'язковий | пояснення під вимкненою кнопкою, зв'язане через `aria-describedby` |
-| `children` | вміст | напис на кнопці |
-| `href` | адреса, необов'язкова | робить кнопку посиланням |
+| `Button` | `variant`: `primary`, `secondary`; `size`: `md`, `lg`; `onDark`; `disabledHint`; з `href` це посилання | default, hover, focus, disabled |
+| `FormField` | `label`, `defaultValue`, `error`, `errorText`, `disabled`, атрибути `<input>` | default, hover, focus, disabled, помилка |
+| `WorkCard` | `title`, `summary`, `href`, `cover`, `number`, `type` | default, hover, focus |
+| `Navigation` | `activeHref` | default, hover, focus, активний, мобільне меню |
+| `TextLink` | атрибути `Link`; посилання в тексті; історії немає | default, hover, focus |
+| `Footer` | без параметрів; історії немає | стани посилань `TextLink` |
 
-### FormField (`src/components/FormField.tsx`)
-
-Однорядкове текстове поле з підписом над ним. Фон `surface`, межа `ink-muted` (при наведенні `ink`), кути `rounded-card`, фокус `accent`. Приймає також звичайні атрибути `<input>`.
-
-| Параметр | Значення (перше за замовчуванням) | Призначення |
-|---|---|---|
-| `label` | текст, обов'язковий | підпис над полем |
-| `defaultValue` | порожньо, текст | початкове значення (стан «заповнене») |
-| `error` | `false`, `true` | стан помилки: межа `danger`, `aria-invalid` |
-| `errorText` | текст, необов'язковий | повідомлення під полем: колір `danger`, з іконкою, лише коли `error` |
-| `disabled` | `false`, `true` | не редагується й не у фокусі; фон `line`, помилка не показується |
-
-### WorkCard (`src/components/WorkCard.tsx`)
-
-Картка роботи, вся клікабельна. Фон `surface`, рамка `line` (при наведенні не змінюється; назва стає `accent`, уся картка плавно трохи збільшується, якщо не ввімкнено зменшення руху), кути `rounded-card`, фокус `accent` навколо картки. Обкладинка `aspect-cover`; картинки з `src/assets`.
-
-| Параметр | Значення | Призначення |
-|---|---|---|
-| `title` | текст, обов'язковий | назва (`text-title`, `h3`), вона ж посилання |
-| `summary` | текст, обов'язковий | опис (`text-caption`, `ink`) |
-| `href` | адреса, обов'язкова | сторінка роботи |
-| `cover` | імпортована картинка, необов'язкова | без неї порожнє місце кольору `line` |
-| `number` | текст, необов'язковий | номер у мітці (`text-label`, `accent`) |
-| `type` | текст, необов'язковий | тип роботи в мітці (`text-label`, `ink-muted`) |
-
-### Navigation (`src/components/Navigation.tsx`)
-
-Шапка сайту: ім'я зліва, праворуч Work, About, Contact і CV ↓ (`accent`). Пункти й адреса CV у `src/lib/site.ts`. Активний пункт підкреслений і має `aria-current`. Ім'я й пункти при наведенні `accent`, фокус `accent`. Нижче `md` пункти сховані під кнопкою «Menu» з іконкою; меню лежить поверх контенту, Escape закриває його й повертає фокус на кнопку. Бокові поля, ширину й нижню лінію задає `src/app/layout.tsx`.
-
-| Параметр | Значення | Призначення |
-|---|---|---|
-| `activeHref` | адреса, необов'язкова | активний пункт; без неї за адресою сторінки |
+- `Button`: `primary` має фон `ink`, при наведенні `accent`; `secondary` має межу `ink-muted`, при наведенні `ink` і фон `surface`.
+- `FormField`: при наведенні межа `ink`; з помилкою межа лишається `danger`, під полем текст з іконкою. Вимкнене поле має атрибут `disabled`, фон `line`, помилку не показує.
+- `WorkCard`: клікабельна вся; при наведенні назва `accent`, картка трохи більшає (`motion-safe:`).
+- `Navigation`: ім'я й пункти при наведенні `accent`, CV `ink`; активний пункт підкреслений, `aria-current`. Нижче `md` меню під кнопкою «Menu», Escape закриває.
+- Фокус за замовчуванням: контур `accent` (`:focus-visible` у `globals.css`).
 
 ## Правила
 
-заповнимо далі
+- Кольори, розміри тексту, радіуси й пропорції тільки з токенів.
+- Не використовуй класи, яких немає в `@theme` (`text-white`, `bg-black`, `text-sm`, `rounded-lg`, `shadow-md`).
+- Відступи в компонентах тільки з кроків 8, 12, 16, 24, 32 px (числа 2, 3, 4, 6, 8 у класах).
+- `max-w-page`, `px-gutter`, `py-section`, `gap-block` тільки на сторінках, не в компонентах.
+- Довільні значення в квадратних дужках (`p-[13px]`, `h-[150px]`, `text-[#...]`) заборонені.
+- Нових кольорів не додавай.
+- Використовуй готові компоненти замість нових.
+- Кожен інтерактивний елемент має стани default, hover, focus, disabled, а поле форми ще й помилку.
+- Вимкнена кнопка: `aria-disabled` і пояснення (`disabled` + `disabledHint` у `Button`).
+- Картинки лежать у `src/assets` і імпортуються.
+- Після змін у компоненті онови його історію й документацію в Storybook.
 
 ## Посилання
 
 - План сайту: [portfolio-plan.html](portfolio-plan.html)
+- Макет: [Figma, перший екран](https://www.figma.com/design/mRPGZYiQnZOercm87leXnR/Portfolio-%E2%80%94-first-screen-concept--Tukash-?node-id=32-54). Де макет і токени різняться, діють токени.
+- Storybook, опублікований: [portfolio-system-ashy.vercel.app/storybook/](https://portfolio-system-ashy.vercel.app/storybook/) (з'явиться після кроку публікації).
+- Storybook, локально: [http://localhost:6006](http://localhost:6006) (`npm run storybook`), розділи `Components/…` і `Foundations/Tokens`.
