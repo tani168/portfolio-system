@@ -21,7 +21,7 @@ const tones = {
       disabled: "cursor-not-allowed border-line bg-line text-ink-muted",
     },
     secondary: {
-      enabled: "border-ink-muted text-ink hover:bg-surface",
+      enabled: "border-ink-muted text-ink hover:border-ink hover:bg-surface",
       disabled: "cursor-not-allowed border-line text-ink-muted",
     },
   },

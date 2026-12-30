@@ -45,7 +45,7 @@ export function Navigation({ activeHref }: NavigationProps) {
   return (
     <header className="relative" onBlur={closeOnLeave}>
       <div className="flex items-center justify-between gap-6 py-2 md:py-4">
-        <Link href="/" className="flex min-h-11 items-center font-serif text-title">
+        <Link href="/" className="flex min-h-11 items-center font-serif text-title transition-colors hover:text-accent">
           {site.name}
         </Link>
         <nav aria-label="Main">
