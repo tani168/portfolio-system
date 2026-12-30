@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { WorkCard } from "@/components/WorkCard";
 import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
 import { featuredCases, graphicCases } from "@/lib/cases";
 
 export const metadata: Metadata = {
@@ -17,7 +16,6 @@ const groups = [
 export default function WorkPage() {
   return (
     <>
-      <Header />
       <main className="mx-auto box-content max-w-page px-gutter pt-10 pb-section">
         <h1 className="text-display">Work</h1>
 

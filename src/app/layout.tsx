@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Navigation } from "@/components/Navigation";
 import { inter, literata } from "./fonts";
 import "./globals.css";
 
@@ -14,7 +15,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${inter.variable} ${literata.variable} antialiased`}
     >
-      <body>{children}</body>
+      <body>
+        <div className="border-b border-line">
+          <div className="mx-auto box-content max-w-page px-gutter">
+            <Navigation />
+          </div>
+        </div>
+        {children}
+      </body>
     </html>
   );
 }

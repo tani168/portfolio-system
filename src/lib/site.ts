@@ -3,6 +3,8 @@
 export const site = {
   name: "Tetiana Tukash",
   email: "hello@example.com",
+  // The file goes into public/.
+  cv: "/cv.pdf",
   profiles: [
     { label: "LinkedIn", href: "https://www.linkedin.com/" },
     { label: "Behance", href: "https://www.behance.net/" },

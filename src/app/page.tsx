@@ -1,7 +1,6 @@
 import { Button } from "@/components/Button";
 import { WorkCard } from "@/components/WorkCard";
 import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
 import { TextLink } from "@/components/TextLink";
 import { featuredCases } from "@/lib/cases";
 import { site } from "@/lib/site";
@@ -9,7 +8,6 @@ import { site } from "@/lib/site";
 export default function Home() {
   return (
     <>
-      <Header />
       <main className="mx-auto box-content max-w-page px-gutter pt-10 pb-section">
         <h1 className="max-w-4xl text-display">
           Digital products for publishers, libraries, archives and education.
