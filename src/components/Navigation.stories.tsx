@@ -57,9 +57,9 @@ const meta = {
       name: 'activeHref',
       control: {
         type: 'select',
-        labels: { '/': 'немає', '/work': 'Work', '/about': 'About', '/contact': 'Contact' },
+        labels: { '/': 'немає', '/work': 'Work', '/#about': 'About', '/#contact': 'Contact' },
       },
-      options: ['/', '/work', '/about', '/contact'],
+      options: ['/', '/work', '/#about', '/#contact'],
     },
   },
   args: { activeHref: '/work' },

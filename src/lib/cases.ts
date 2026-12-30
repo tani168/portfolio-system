@@ -1,3 +1,7 @@
+import campusBookSwapCover from "@/assets/campusbookswap-cover.png";
+import ekslibrisCover from "@/assets/ekslibris-cover.png";
+import lookAtMeCover from "@/assets/look-at-me-cover.png";
+
 // Graphic design work, shown only on the Work page.
 export const graphicCases = [
   {
@@ -21,6 +25,7 @@ export const featuredCases = [
     summary:
       "A book club app for Ukrainian-speaking readers, from interviews to a design system and accessibility audit.",
     href: "/work/ekslibris",
+    cover: ekslibrisCover,
   },
   {
     number: "№ 02",
@@ -29,6 +34,7 @@ export const featuredCases = [
     summary:
       "A textbook exchange for international students in Prague: research, user flow and responsive UI.",
     href: "/work/campusbookswap",
+    cover: campusBookSwapCover,
   },
   {
     number: "№ 03",
@@ -37,5 +43,6 @@ export const featuredCases = [
     summary:
       "A hair salon website redesign with clearer services, prices and online booking.",
     href: "/work/look-at-me",
+    cover: lookAtMeCover,
   },
 ];
