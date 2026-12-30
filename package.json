@@ -4,11 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "npm run build-storybook:public && next build",
     "start": "next start",
     "lint": "eslint",
     "storybook": "node --use-system-ca node_modules/storybook/dist/bin/dispatcher.js dev -p 6006",
-    "build-storybook": "node --use-system-ca node_modules/storybook/dist/bin/dispatcher.js build"
+    "build-storybook": "node --use-system-ca node_modules/storybook/dist/bin/dispatcher.js build",
+    "build-storybook:public": "storybook build -o public/storybook"
   },
   "dependencies": {
     "next": "16.5.2",
