@@ -108,5 +108,5 @@
 
 - План сайту: [portfolio-plan.html](portfolio-plan.html)
 - Макет: [Figma, перший екран](https://www.figma.com/design/mRPGZYiQnZOercm87leXnR/Portfolio-%E2%80%94-first-screen-concept--Tukash-?node-id=32-54). Де макет і токени різняться, діють токени.
-- Storybook, опублікований: [portfolio-system-ashy.vercel.app/storybook/](https://portfolio-system-ashy.vercel.app/storybook/) (з'явиться після кроку публікації).
+- Storybook, опублікований: [portfolio-system-ashy.vercel.app/storybook/](https://portfolio-system-ashy.vercel.app/storybook/).
 - Storybook, локально: [http://localhost:6006](http://localhost:6006) (`npm run storybook`), розділи `Components/…` і `Foundations/Tokens`.
