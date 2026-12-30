@@ -1,6 +1,5 @@
 import { Button } from "@/components/Button";
 import { WorkCard } from "@/components/WorkCard";
-import { Footer } from "@/components/Footer";
 import { TextLink } from "@/components/TextLink";
 import { featuredCases } from "@/lib/cases";
 import { site } from "@/lib/site";
@@ -11,7 +10,7 @@ export default function Home() {
       <main className="mx-auto box-content flex max-w-page flex-col gap-block px-gutter pt-block pb-section">
         <div className="flex flex-col gap-4 md:gap-6">
           <p className="text-label text-accent">UX/UI designer · Prague</p>
-          <h1 className="max-w-6xl text-display">
+          <h1 className="text-display">
             Digital products for publishers, libraries, archives and education.
           </h1>
           <div className="flex flex-col items-start gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
@@ -49,9 +48,6 @@ export default function Home() {
           </ul>
         </section>
       </main>
-      <div id="contact">
-        <Footer />
-      </div>
     </>
   );
 }

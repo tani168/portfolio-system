@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Footer } from "@/components/Footer";
 import { Navigation } from "@/components/Navigation";
 import { inter, literata } from "./fonts";
 import "./globals.css";
@@ -22,6 +23,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </div>
         {children}
+        <div id="contact" className="border-t border-line">
+          <div className="mx-auto box-content max-w-page px-gutter">
+            <Footer />
+          </div>
+        </div>
       </body>
     </html>
   );

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { WorkCard } from "@/components/WorkCard";
-import { Footer } from "@/components/Footer";
 import { featuredCases, graphicCases } from "@/lib/cases";
 
 export const metadata: Metadata = {
@@ -16,7 +15,7 @@ const groups = [
 export default function WorkPage() {
   return (
     <>
-      <main className="mx-auto box-content max-w-page px-gutter pt-10 pb-section">
+      <main className="mx-auto box-content max-w-page px-gutter pt-block pb-section">
         <h1 className="text-display">Work</h1>
 
         {groups.map(({ id, title, items }) => (
@@ -34,7 +33,6 @@ export default function WorkPage() {
           </section>
         ))}
       </main>
-      <Footer />
     </>
   );
 }

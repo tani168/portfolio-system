@@ -8,6 +8,6 @@ export const inter = Inter({
 // opsz lets large headings use the display cut of the typeface.
 export const literata = Literata({
   variable: "--font-literata",
-  subsets: ["latin", "cyrillic"],
+  subsets: ["latin", "latin-ext", "cyrillic"],
   axes: ["opsz"],
 });
