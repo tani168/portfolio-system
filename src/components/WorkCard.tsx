@@ -55,7 +55,7 @@ export function WorkCard({
             {title}
           </Link>
         </h3>
-        <p className="text-body text-ink-muted">{summary}</p>
+        <p className="text-caption text-ink-muted">{summary}</p>
       </div>
     </article>
   );
