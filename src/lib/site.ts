@@ -1,8 +1,8 @@
 // Contact details shown on the site.
-// TODO: the values below are placeholders. Replace them before publishing.
+// TODO: the CV file and profile links below are placeholders. Replace them before publishing.
 export const site = {
   name: "Tetiana Tukash",
-  email: "hello@example.com",
+  email: "TukashTetiana@gmail.com",
   // The file goes into public/.
   cv: "/cv.pdf",
   profiles: [
