@@ -67,7 +67,7 @@
 | `--text-body` | sans | 16 / 15 | 1.5 | 0 | 400 |
 | `--text-caption` | sans | 13 / 12 | 1.4 | 0 | 400 |
 | `--text-button` | sans | 16 | 1.2 | 0 | 500 |
-| `--text-label` | sans | 12 | 1.25 | 0.06em | 500 |
+| `--text-label` | sans | 12 | 1.25 | 0 | 500 |
 
 Відповідність макету:
 

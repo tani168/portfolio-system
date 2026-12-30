@@ -58,7 +58,7 @@
   --text-button--font-weight: 500;
   --text-label: 0.75rem; /* надзаголовки, номери й типи робіт, дати, 12px (і на мобільному): text-label */
   --text-label--line-height: 1.25;
-  --text-label--letter-spacing: 0.06em;
+  --text-label--letter-spacing: 0em;
   --text-label--font-weight: 500;
 
   /* ---------- Радіуси ---------- */
