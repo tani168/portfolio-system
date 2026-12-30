@@ -34,7 +34,7 @@ export function WorkCard({
         <Image
           src={cover}
           alt=""
-          className="aspect-cover w-full object-cover object-top"
+          className="aspect-cover w-full object-cover"
           sizes="(min-width: 768px) 33vw, 100vw"
         />
       ) : (
