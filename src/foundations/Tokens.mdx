@@ -1,0 +1,109 @@
+import {
+  ColorItem,
+  ColorPalette,
+  Meta,
+  Typeset,
+  Unstyled,
+} from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Tokens" />
+
+# Токени
+
+Значення живуть лише в блоці `@theme` у `src/app/globals.css`. Ця сторінка бере їх звідти.
+
+## Кольори
+
+<ColorPalette>
+  <ColorItem title="canvas" subtitle="Фон сторінки; текст на темному блоці" colors={{ canvas: 'var(--color-canvas)' }} />
+  <ColorItem title="surface" subtitle="Картки й світліші секції" colors={{ surface: 'var(--color-surface)' }} />
+  <ColorItem title="line" subtitle="Декоративні лінії й рамки карток" colors={{ line: 'var(--color-line)' }} />
+  <ColorItem title="accent" subtitle="Основна кнопка, посилання, фокус" colors={{ accent: 'var(--color-accent)' }} />
+  <ColorItem title="accent-inverse" subtitle="Акцент на темному фоні" colors={{ 'accent-inverse': 'var(--color-accent-inverse)' }} />
+  <ColorItem title="ink" subtitle="Основний текст, темний блок" colors={{ ink: 'var(--color-ink)' }} />
+  <ColorItem title="ink-muted" subtitle="Приглушений текст, межі полів" colors={{ 'ink-muted': 'var(--color-ink-muted)' }} />
+  <ColorItem title="danger" subtitle="Помилка" colors={{ danger: 'var(--color-danger)' }} />
+</ColorPalette>
+
+## Шкала шрифтів
+
+Розмір і жирність кожного токена. Нижче 768px розміри мобільні: перемкни Viewport у тулбарі.
+
+### Serif: display, heading, title
+
+<Typeset fontFamily="var(--font-serif)" fontWeight="var(--text-display--font-weight)" fontSizes={['var(--text-display)']} sampleText="Портфоліо Portfolio" />
+<Typeset fontFamily="var(--font-serif)" fontWeight="var(--text-heading--font-weight)" fontSizes={['var(--text-heading)']} sampleText="Вибрані роботи Selected work" />
+<Typeset fontFamily="var(--font-serif)" fontWeight="var(--text-title--font-weight)" fontSizes={['var(--text-title)']} sampleText="Бібліотеки й архіви Libraries" />
+
+### Sans: lead, body, caption, button, label
+
+<Typeset fontFamily="var(--font-sans)" fontWeight="var(--text-lead--font-weight)" fontSizes={['var(--text-lead)']} sampleText="Цифрові продукти для видавництв" />
+<Typeset fontFamily="var(--font-sans)" fontWeight="var(--text-body--font-weight)" fontSizes={['var(--text-body)']} sampleText="Основний текст: їжак, ґанок, єнот" />
+<Typeset fontFamily="var(--font-sans)" fontWeight="var(--text-caption--font-weight)" fontSizes={['var(--text-caption)']} sampleText="Підпис під картинкою" />
+<Typeset fontFamily="var(--font-sans)" fontWeight="var(--text-button--font-weight)" fontSizes={['var(--text-button)']} sampleText="Написати мені" />
+<Typeset fontFamily="var(--font-sans)" fontWeight="var(--text-label--font-weight)" fontSizes={['var(--text-label)']} sampleText="Дослідження · 2026" />
+
+### Як на сайті
+
+Ті самі токени класами: з висотою рядка й трекінгом.
+
+<Unstyled>
+  <div className="flex flex-col gap-4 rounded-card border border-line bg-canvas p-6 text-ink">
+    <p className="font-serif text-display">text-display: Їжак і ґанок</p>
+    <p className="font-serif text-heading">text-heading: Вибрані роботи</p>
+    <p className="font-serif text-title">text-title: Назва проєкту</p>
+    <p className="max-w-text font-sans text-lead">text-lead: Цифрові продукти для видавництв, бібліотек, архівів та освіти.</p>
+    <p className="max-w-text font-sans text-body">text-body: Описи, меню й текст кейсу. Абзац не ширший за max-w-text, тому довгий рядок переноситься й видно висоту рядка.</p>
+    <p className="font-sans text-caption text-ink-muted">text-caption: підпис під картинкою</p>
+    <p className="font-sans text-button">text-button: Написати мені</p>
+    <p className="font-sans text-label text-accent">text-label: Дослідження · 2026</p>
+  </div>
+</Unstyled>
+
+## Радіуси
+
+<Unstyled>
+  <div className="flex flex-wrap gap-6 font-sans text-caption text-ink-muted">
+    <div className="flex flex-col gap-2">
+      <div className="h-24 w-48 rounded-control border border-ink-muted bg-surface" />
+      rounded-control: кнопки й поля
+    </div>
+    <div className="flex flex-col gap-2">
+      <div className="h-24 w-48 rounded-card border border-ink-muted bg-surface" />
+      rounded-card: картки й картинки
+    </div>
+  </div>
+</Unstyled>
+
+## Пропорції
+
+<Unstyled>
+  <div className="flex flex-wrap items-start gap-6 font-sans text-caption text-ink-muted">
+    <div className="flex w-48 flex-col gap-2">
+      <div className="aspect-cover rounded-card border border-ink-muted bg-surface" />
+      aspect-cover
+    </div>
+    <div className="flex w-48 flex-col gap-2">
+      <div className="aspect-cover-lg rounded-card border border-ink-muted bg-surface" />
+      aspect-cover-lg
+    </div>
+    <div className="flex w-48 flex-col gap-2">
+      <div className="aspect-sketch rounded-card border border-ink-muted bg-surface" />
+      aspect-sketch
+    </div>
+  </div>
+</Unstyled>
+
+## Відступи в компонентах
+
+Окремих токенів немає: у компонентах лише ці п'ять кроків.
+
+<Unstyled>
+  <div className="flex flex-wrap items-end gap-6 font-sans text-caption text-ink-muted">
+    <div className="flex flex-col items-center gap-2"><div className="size-2 bg-accent" />2</div>
+    <div className="flex flex-col items-center gap-2"><div className="size-3 bg-accent" />3</div>
+    <div className="flex flex-col items-center gap-2"><div className="size-4 bg-accent" />4</div>
+    <div className="flex flex-col items-center gap-2"><div className="size-6 bg-accent" />6</div>
+    <div className="flex flex-col items-center gap-2"><div className="size-8 bg-accent" />8</div>
+  </div>
+</Unstyled>
